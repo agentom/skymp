@@ -794,7 +794,8 @@ void PartOne::Init()
       }
     }
 
-    if (emitterAsActor) {
+    if (emitterAsActor &&
+        !emitterAsActor->GetChangeForm().appearanceDump.empty()) {
       message.equipment = emitterAsActor->GetEquipment();
     }
 

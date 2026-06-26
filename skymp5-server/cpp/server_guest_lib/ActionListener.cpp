@@ -217,8 +217,18 @@ void ActionListener::OnUpdateAppearance(const RawMessageData& rawMsgData,
   const bool isAllowed = actor->IsRaceMenuOpen();
 
   if (isAllowed) {
+    const bool isFirstCharacterCreation =
+      actor->GetChangeForm().appearanceDump.empty();
     actor->SetRaceMenuOpen(false);
     actor->SetAppearance(&msg.data.value());
+    if (isFirstCharacterCreation) {
+      // Clear vanilla starting equipment added by EnsureBaseContainerAdded.
+      // Fix 1 (PartOne.cpp) already blocked equipment from being sent during
+      // RaceMenu, so the client has no equipment. We only need to clear the
+      // server-side state so the next CreateActorMessage carries empty equipment.
+      Equipment emptyEquipment;
+      actor->SetEquipment(emptyEquipment);
+    }
     SendToNeighbours(msg.idx, rawMsgData, true);
   }
 
